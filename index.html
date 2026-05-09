@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>太上玄天 · 奇门遁甲排盘</title>
+  <meta name="description" content="时家拆补转盘法奇门遁甲在线排盘系统，支持阳遁九局阴遁九局，自动格局识别与断卦分析">
+  <meta name="keywords" content="奇门遁甲,排盘,占卜,易经,太上玄天,时家奇门,拆补转盘">
+  <meta name="author" content="太上玄天">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="太上玄天 · 奇门遁甲排盘">
+  <meta property="og:description" content="时家拆补转盘法奇门遁甲在线排盘系统，支持阳遁九局阴遁九局，自动格局识别与断卦分析">
+  <meta property="og:site_name" content="太上玄天奇门遁甲">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="太上玄天 · 奇门遁甲排盘">
+  <meta name="twitter:description" content="时家拆补转盘法奇门遁甲在线排盘系统，支持阳遁九局阴遁九局，自动格局识别与断卦分析">
+  
+  <!-- Favicon - 内联SVG八卦图 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%231a1a2e' stroke='%23d4af37' stroke-width='3'/%3E%3Ctext x='50' y='58' text-anchor='middle' font-size='36' fill='%23d4af37' font-family='serif'%3E☰%3C/text%3E%3C/svg%3E">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #e8d5b7;
+      padding: 20px;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .header {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+      margin-bottom: 30px;
+    }
+    .header h1 { font-size: 2.5rem; color: #d4af37; text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); letter-spacing: 8px; margin-bottom: 10px; }
+    .header .subtitle { color: #8b7355; font-size: 0.9rem; letter-spacing: 4px; }
+    .input-section {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .input-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center; }
+    .input-group { display: flex; align-items: center; gap: 10px; }
+    .input-group label { color: #d4af37; font-size: 1rem; }
+    select, input[type="number"] {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #e8d5b7;
+      font-size: 1rem;
+      outline: none;
+    }
+    input[type="date"] {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #e8d5b7;
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #d4af37; box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+    .btn {
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      border: none;
+      border-radius: 8px;
+      padding: 12px 30px;
+      color: #1a1a2e;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 2px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); color: #d4af37; }
+    .btn-ai { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+    .main-layout { display: grid; grid-template-columns: 1fr 420px; gap: 30px; }
+    @media (max-width: 1200px) { .main-layout { grid-template-columns: 1fr; } }
+    .palace-grid { background: rgba(255, 255, 255, 0.03); border-radius: 15px; padding: 20px; border: 1px solid rgba(212, 175, 55, 0.2); }
+    .palace-info { text-align: center; padding: 15px; margin-bottom: 20px; background: rgba(0, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.1); }
+    .palace-info .dun-type { font-size: 1.3rem; color: #d4af37; margin-bottom: 8px; }
+    .palace-info .time-info { color: #8b7355; font-size: 0.9rem; }
+    .palace-info .ganzhi { color: #e8d5b7; font-size: 1.1rem; margin-top: 5px; }
+    .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 600px; margin: 0 auto; }
+    .gong {
+      background: linear-gradient(145deg, rgba(30, 30, 50, 0.8), rgba(20, 20, 35, 0.9));
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+    }
+    .gong:hover { border-color: #d4af37; transform: scale(1.02); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+    .gong.xiang-gong { border-color: #4ecdc4; box-shadow: 0 0 20px rgba(78, 205, 196, 0.4); }
+    .gong.zuo-gong { border-color: #ffe66d; box-shadow: 0 0 20px rgba(255, 230, 109, 0.4); }
+    .gong.yong-shen { border-color: #ff6b6b; box-shadow: 0 0 25px rgba(255, 107, 107, 0.4); }
+    .gong.nian-ming { border-color: #a29bfe; box-shadow: 0 0 20px rgba(162, 155, 254, 0.4); }
+    .gong-label { text-align: center; font-size: 0.75rem; color: #8b7355; margin-bottom: 5px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding-bottom: 5px; }
+    .gong-shen { text-align: center; font-size: 0.9rem; color: #9b59b6; font-weight: bold; margin-bottom: 3px; }
+    .gong-star { text-align: center; font-size: 0.85rem; color: #3498db; margin-bottom: 3px; }
+    .gong-gan { text-align: center; font-size: 1rem; margin: 5px 0; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .tian-gan { color: #f1c40f; font-weight: bold; font-size: 1.1rem; }
+    .di-gan { color: #7f8c8d; font-size: 0.9rem; }
+    .gong-men { text-align: center; font-size: 1rem; font-weight: bold; padding: 5px; border-radius: 5px; margin-top: auto; }
+    .men-ji { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+    .men-xiong { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+    .men-ping { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
+    .side-panel { display: flex; flex-direction: column; gap: 20px; }
+    .panel { background: rgba(255, 255, 255, 0.03); border-radius: 15px; padding: 20px; border: 1px solid rgba(212, 175, 55, 0.2); }
+    .panel-title { color: #d4af37; font-size: 1.2rem; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 10px; margin-bottom: 15px; letter-spacing: 2px; }
+    .gexin-section { margin-bottom: 15px; }
+    .gexin-title { font-size: 0.95rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .gexin-title.ji { color: #2ecc71; }
+    .gexin-title.xiong { color: #e74c3c; }
+    .gexin-list { font-size: 0.85rem; color: #bdc3c7; line-height: 1.8; padding-left: 15px; }
+    .gexin-item { margin-bottom: 3px; }
+    /* 八卦方位选择器 */
+    .bagua-selector { position: relative; width: 200px; height: 200px; margin: 0 auto 20px; }
+    .bagua-circle {
+      width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, rgba(0,0,0,0.3) 100%);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      position: relative;
+    }
+    .bagua-btn {
+      position: absolute; width: 50px; height: 50px; border-radius: 50%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      color: #e8d5b7; font-size: 0.8rem; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: all 0.3s; transform: translate(-50%, -50%);
+    }
+    .bagua-btn:hover { background: rgba(212, 175, 55, 0.3); border-color: #d4af37; }
+    .bagua-btn.selected { background: rgba(212, 175, 55, 0.5); border-color: #d4af37; color: #d4af37; }
+    .bagua-btn .bagua-name { font-weight: bold; font-size: 0.9rem; }
+    .bagua-btn .bagua-dir { font-size: 0.65rem; color: #8b7355; }
+    .bagua-btn.selected .bagua-dir { color: #d4af37; }
+    /* 位置计算 */
+    .bagua-btn[data-gong="1"] { top: 50%; left: 50%; }
+    .bagua-btn[data-gong="2"] { top: 85%; left: 50%; }
+    .bagua-btn[data-gong="3"] { top: 50%; left: 15%; }
+    .bagua-btn[data-gong="4"] { top: 15%; left: 15%; }
+    .bagua-btn[data-gong="5"] { top: 15%; left: 50%; }
+    .bagua-btn[data-gong="6"] { top: 15%; left: 85%; }
+    .bagua-btn[data-gong="7"] { top: 50%; left: 85%; }
+    .bagua-btn[data-gong="8"] { top: 85%; left: 85%; }
+    .bagua-btn[data-gong="9"] { top: 85%; left: 15%; }
+    /* 分析结果 */
+    .face-analysis { background: rgba(0, 0, 0, 0.2); border-radius: 10px; padding: 15px; margin-top: 15px; }
+    .analysis-header { text-align: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+    .analysis-header .xiang { color: #4ecdc4; font-size: 1.1rem; }
+    .analysis-header .zuo { color: #ffe66d; font-size: 1.1rem; margin-top: 5px; }
+    .gong-analysis { margin-bottom: 15px; }
+    .gong-analysis h4 { font-size: 0.95rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .gong-analysis h4.xiang { color: #4ecdc4; }
+    .gong-analysis h4.zuo { color: #ffe66d; }
+    .gong-analysis h4.ys { color: #ff6b6b; }
+    .gong-analysis h4.nm { color: #a29bfe; }
+    .gong-analysis .info { font-size: 0.85rem; color: #bdc3c7; line-height: 1.6; padding-left: 15px; }
+    .shengke-result { text-align: center; padding: 10px; border-radius: 8px; margin: 15px 0; font-size: 0.95rem; }
+    .shengke-ji { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+    .shengke-xiong { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+    .shengke-ping { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
+    .suggestion { font-size: 0.9rem; color: #e8d5b7; padding: 10px; background: rgba(212, 175, 55, 0.1); border-radius: 8px; text-align: center; }
+    .duanyu-list { font-size: 0.9rem; color: #bdc3c7; line-height: 2; }
+    .duanyu-item { padding: 8px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+    .duanyu-item:last-child { border-bottom: none; }
+    .warning-text { color: #8b7355; font-size: 0.85rem; margin-top: 15px; text-align: center; font-style: italic; }
+    /* AI区域 */
+    .ai-section { margin-top: 20px; }
+    .ai-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .ai-settings { background: none; border: none; color: #8b7355; cursor: pointer; font-size: 1.2rem; padding: 5px; }
+    .ai-settings:hover { color: #d4af37; }
+    .ai-question { width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; padding: 12px; color: #e8d5b7; font-size: 0.9rem; margin-bottom: 10px; resize: vertical; min-height: 60px; }
+    .ai-response { background: rgba(0, 0, 0, 0.2); border-radius: 10px; padding: 15px; margin-top: 15px; max-height: 400px; overflow-y: auto; }
+    .ai-response .message { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+    .ai-response .message:last-child { border-bottom: none; }
+    .ai-response .role { font-size: 0.8rem; color: #8b7355; margin-bottom: 5px; }
+    .ai-response .content { font-size: 0.9rem; line-height: 1.8; white-space: pre-wrap; }
+    .ai-loading { text-align: center; padding: 20px; color: #8b7355; }
+    .ai-loading::after { content: '...'; animation: dots 1.5s infinite; }
+    @keyframes dots { 0%, 20% { content: '.'; } 40% { content: '..'; } 60%, 100% { content: '...'; } }
+    /* Modal */
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+    .modal.show { display: flex; }
+    .modal-content { background: #1a1a2e; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 15px; padding: 30px; max-width: 500px; width: 90%; }
+    .modal-title { color: #d4af37; font-size: 1.3rem; margin-bottom: 20px; text-align: center; }
+    .modal-close { float: right; background: none; border: none; color: #8b7355; font-size: 1.5rem; cursor: pointer; }
+    .modal-close:hover { color: #d4af37; }
+    .modal input { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(212,175,55,0.3); border-radius: 8px; padding: 12px; color: #e8d5b7; margin-bottom: 15px; }
+    .modal .btn { width: 100%; }
+    .api-note { font-size: 0.8rem; color: #8b7355; margin-top: 10px; text-align: center; }
+    .hidden { display: none; }
+    @media (max-width: 768px) {
+      .header h1 { font-size: 1.8rem; letter-spacing: 4px; }
+      .input-row { flex-direction: column; }
+      .gong { min-height: 140px; padding: 8px; }
+      .gong-label { font-size: 0.65rem; }
+      .gong-shen, .gong-star { font-size: 0.75rem; }
+      .gong-men { font-size: 0.85rem; }
+      .bagua-selector { width: 160px; height: 160px; }
+      .bagua-circle { width: 160px; height: 160px; }
+      .bagua-btn { width: 40px; height: 40px; font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>太上玄天</h1>
+      <div class="subtitle">奇门遁甲排盘系统</div>
+    </header>
+    
+    <section class="input-section">
+      <div class="input-row">
+        <div class="input-group">
+          <label>日&nbsp;&nbsp;期：</label>
+          <input type="date" id="inputDate">
+        </div>
+        <div class="input-group">
+          <label>时&nbsp;&nbsp;辰：</label>
+          <select id="inputHour">
+            <option value="0">子时 (23-1)</option>
+            <option value="1">丑时 (1-3)</option>
+            <option value="2">寅时 (3-5)</option>
+            <option value="3">卯时 (5-7)</option>
+            <option value="4">辰时 (7-9)</option>
+            <option value="5">巳时 (9-11)</option>
+            <option value="6">午时 (11-13)</option>
+            <option value="7">未时 (13-15)</option>
+            <option value="8">申时 (15-17)</option>
+            <option value="9">酉时 (17-19)</option>
+            <option value="10">戌时 (19-21)</option>
+            <option value="11">亥时 (21-23)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>出生年：</label>
+          <input type="number" id="inputBirth" placeholder="选填" min="1900" max="2030" style="width:100px;">
+        </div>
+        <div class="input-group">
+          <label>问&nbsp;&nbsp;题：</label>
+          <select id="inputQuestion">
+            <option value="">—请选择—</option>
+            <option value="career">事业</option>
+            <option value="job">求职</option>
+            <option value="wealth">财运</option>
+            <option value="health">健康</option>
+            <option value="marriage">婚姻</option>
+            <option value="love">恋爱</option>
+            <option value="study">学业</option>
+            <option value="travel">出行</option>
+            <option value="lawsuit">官司</option>
+            <option value="house">买房</option>
+          </select>
+        </div>
+      </div>
+      <div class="input-row" style="margin-top:15px;">
+        <button class="btn" onclick="doPan()">排盘</button>
+        <button class="btn btn-secondary" onclick="useCurrentTime()">当前时间</button>
+      </div>
+    </section>
+    
+    <div class="main-layout">
+      <div class="palace-section">
+        <div class="palace-grid">
+          <div class="palace-info">
+            <div class="dun-type" id="dunType">—</div>
+            <div class="time-info" id="timeInfo">—</div>
+            <div class="ganzhi" id="ganzhiInfo">—</div>
+          </div>
+          <div class="grid-container" id="palaceGrid"></div>
+        </div>
+      </div>
+      
+      <div class="side-panel">
+        <div class="panel">
+          <h3 class="panel-title">格局分析</h3>
+          <div class="gexin-section">
+            <div class="gexin-title ji">◆ 吉利格局</div>
+            <div class="gexin-list" id="jiGexin">—</div>
+          </div>
+          <div class="gexin-section">
+            <div class="gexin-title xiong">◆ 需防格局</div>
+            <div class="gexin-list" id="xiongGexin">—</div>
+          </div>
+        </div>
+        
+        <div class="panel">
+          <h3 class="panel-title">面朝方位 · 用神 · 年命</h3>
+          <div class="bagua-selector">
+            <div class="bagua-circle">
+              <div class="bagua-btn" data-gong="5" onclick="selectDirection(5)"><span class="bagua-name">中</span><span class="bagua-dir">中五</span></div>
+              <div class="bagua-btn" data-gong="9" onclick="selectDirection(9)"><span class="bagua-name">离</span><span class="bagua-dir">南9</span></div>
+              <div class="bagua-btn" data-gong="1" onclick="selectDirection(1)"><span class="bagua-name">坎</span><span class="bagua-dir">北1</span></div>
+              <div class="bagua-btn" data-gong="6" onclick="selectDirection(6)"><span class="bagua-name">乾</span><span class="bagua-dir">西北6</span></div>
+              <div class="bagua-btn" data-gong="4" onclick="selectDirection(4)"><span class="bagua-name">巽</span><span class="bagua-dir">东南4</span></div>
+              <div class="bagua-btn" data-gong="2" onclick="selectDirection(2)"><span class="bagua-name">坤</span><span class="bagua-dir">西南2</span></div>
+              <div class="bagua-btn" data-gong="8" onclick="selectDirection(8)"><span class="bagua-name">艮</span><span class="bagua-dir">东北8</span></div>
+              <div class="bagua-btn" data-gong="3" onclick="selectDirection(3)"><span class="bagua-name">震</span><span class="bagua-dir">东3</span></div>
+              <div class="bagua-btn" data-gong="7" onclick="selectDirection(7)"><span class="bagua-name">兑</span><span class="bagua-dir">西7</span></div>
+            </div>
+          </div>
+          
+          <div class="face-analysis hidden" id="faceAnalysis">
+            <div class="analysis-header">
+              <div class="xiang" id="xiangLabel">面朝：— → 向宫</div>
+              <div class="zuo" id="zuoLabel">坐方：— → 坐宫</div>
+            </div>
+            <div id="analysisResults"></div>
+            <div class="shengke-result" id="shengkeResult">—</div>
+            <div class="suggestion" id="suggestion">—</div>
+          </div>
+        </div>
+        
+        <div class="panel">
+          <h3 class="panel-title">断语</h3>
+          <div class="duanyu-list" id="duanyuList">—</div>
+          <div class="warning-text">以道御术，心存敬畏，不可执迷</div>
+        </div>
+        
+        <div class="panel ai-section">
+          <div class="ai-header">
+            <h3 class="panel-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">AI深度解读</h3>
+            <button class="ai-settings" onclick="showApiModal()">⚙</button>
+          </div>
+          <textarea class="ai-question" id="aiQuestion" placeholder="描述您的具体问题，如：我最近想换工作，不知道该不该跳槽？"></textarea>
+          <button class="btn btn-ai" onclick="callDeepSeek()" style="width:100%;">请AI解读</button>
+          <div class="ai-response hidden" id="aiResponse"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- API设置弹窗 -->
+  <div class="modal" id="apiModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="hideApiModal()">×</button>
+      <h3 class="modal-title">DeepSeek API 设置</h3>
+      <input type="password" id="apiKeyInput" placeholder="输入 DeepSeek API Key">
+      <button class="btn" onclick="saveApiKey()">保存</button>
+      <div class="api-note">API Key 仅保存在本地浏览器中</div>
+    </div>
+  </div>
+
+  <script>
+    // ============== 常量 ==============
+    const TIANGAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    const DIZHI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const JIUXING = ['天蓬','天芮','天冲','天辅','天禽','天心','天柱','天任','天英'];
+    const BASHEN = ['值符','螣蛇','太阴','六合','白虎','玄武','九地','九天'];
+    const SANQI_LIUYI = ['戊','己','庚','辛','壬','癸','丁','丙','乙'];
+    const LUOSHU_RING = [1,8,3,4,9,2,7,6];
+    const BAMEN_BY_GONG = {1:'休',2:'死',3:'伤',4:'杜',5:'生',6:'开',7:'惊',8:'生',9:'景'};
+    
+    const YANG_DUN_JUSHU = {'冬至':1,'小寒':2,'大寒':3,'立春':8,'雨水':9,'惊蛰':1,'春分':3,'清明':4,'谷雨':5,'立夏':4,'小满':5,'芒种':6,'夏至':9,'小暑':8,'大暑':7,'立秋':2,'处暑':1,'白露':9,'秋分':3,'寒露':6,'霜降':5,'立冬':6,'小雪':5,'大雪':4};
+    const YIN_DUN_JUSHU = {'夏至':9,'小暑':8,'大暑':7,'立秋':2,'处暑':1,'白露':9,'秋分':3,'寒露':6,'霜降':5,'立冬':6,'小雪':5,'大雪':4,'冬至':1,'小寒':2,'大寒':3,'立春':8,'雨水':9,'惊蛰':1,'春分':3,'清明':4,'谷雨':5,'立夏':4,'小满':5,'芒种':6};
+    const JIEQI_RANGES = {'小寒':[1,5,1,19],'大寒':[1,20,2,3],'立春':[2,4,2,18],'雨水':[2,19,3,4],'惊蛰':[3,5,3,19],'春分':[3,20,4,4],'清明':[4,5,4,19],'谷雨':[4,20,5,4],'立夏':[5,5,5,19],'小满':[5,20,6,4],'芒种':[6,5,6,20],'夏至':[6,21,7,5],'小暑':[7,6,7,21],'大暑':[7,22,8,6],'立秋':[8,7,8,21],'处暑':[8,22,9,6],'白露':[9,7,9,21],'秋分':[9,22,10,7],'寒露':[10,8,10,22],'霜降':[10,23,11,6],'立冬':[11,7,11,21],'小雪':[11,22,12,6],'大雪':[12,7,12,20],'冬至':[12,21,1,4]};
+    const XUNSHOU_LIUYI = {'甲子':'戊','甲戌':'己','甲申':'庚','甲午':'辛','甲辰':'壬','甲寅':'癸'};
+    const KONGWANG = {'甲子旬':['戌','亥'],'甲戌旬':['申','酉'],'甲申旬':['午','未'],'甲午旬':['辰','巳'],'甲辰旬':['寅','卯'],'甲寅旬':['子','丑']};
+    const YIMA = {'寅':'申','午':'申','戌':'申','申':'寅','子':'寅','辰':'寅','巳':'亥','酉':'亥','丑':'亥','亥':'巳','卯':'巳','未':'巳'};
+    
+    const DIRECTION_MAP = {1:['北','坎'],2:['西南','坤'],3:['东','震'],4:['东南','巽'],5:['中','中'],6:['西北','乾'],7:['西','兑'],8:['东北','艮'],9:['南','离']};
+    const OPPOSITE_GONG = {1:9,2:8,3:7,4:6,5:5,6:4,7:3,8:2,9:1};
+    const GONG_WUXING = {1:'水',2:'土',3:'木',4:'木',5:'土',6:'金',7:'金',8:'土',9:'火'};
+    const WUXING_SHENG = {'木':'火','火':'土','土':'金','金':'水','水':'木'};
+    const WUXING_KE = {'木':'土','土':'水','水':'火','火':'金','金':'木'};
+    
+    // 用神定义
+    const YONGSHEN_MAP = {
+      career: {name:'事业', shen:['开门'], gan:'日干', desc:'开门代表事业，日干代表求测人'},
+      job: {name:'求职', shen:['开门'], gan:'日干', extra:'值符', desc:'开门为工作，值符为贵人'},
+      marriage: {name:'婚姻', shen:['六合'], gan:'日干', extra:'乙,庚', desc:'六合为婚姻，乙为女庚为男'},
+      love: {name:'恋爱', shen:['乙','庚','六合'], gan:'日干', desc:'乙庚为情感，六合为和合'},
+      wealth: {name:'财运', shen:['生门','戊'], gan:'日干', desc:'戊为资本，生门为财利'},
+      health: {name:'健康', shen:['天芮','死门'], gan:'日干', desc:'天芮为病星，死门为凶'},
+      travel: {name:'出行', shen:['驿马','伤门'], gan:'日干', desc:'驿马为出行，伤门为动态'},
+      study: {name:'学业', shen:['天辅','景门'], gan:'日干', desc:'天辅为文教，景门为文书'},
+      lawsuit: {name:'官司', shen:['惊门','庚'], gan:'日干', extra:'值符', desc:'惊门为口舌，庚为阻隔'},
+      house: {name:'买房', shen:['生门'], gan:'戊', desc:'生门为房产，戊为资本'}
+    };
+    
+    // 年命地支对应宫
+    const NIANMING_ZHI_GONG = {
+      '子':1,'丑':8,'寅':8,'卯':3,'辰':4,'巳':4,
+      '午':9,'未':2,'申':2,'酉':7,'戌':6,'亥':6
+    };
+    
+    const SHIGAN_KEYING = {
+      '戊':{'戊':['青龙伏吟','凡事闭塞'],'乙':['青鸟合会','吉凶加倍'],'丙':['青龙返首','大吉大利'],'丁':['青龙耀明','利求名'],'己':['贵人人狱','公私不利'],'庚':['值符飞宫','凶'],'辛':['青龙折足','招灾失财'],'壬':['青龙入天牢','阴阳不利'],'癸':['青龙华盖','吉凶参半']},
+      '乙':{'戊':['阴害阳门','利阴害阳'],'乙':['日奇伏吟','安分守己'],'丙':['奇仪顺遂','迁官进职'],'丁':['奇仪相佐','百事可为'],'己':['日奇入墓','被土暗昧'],'庚':['日奇被刑','争讼财产'],'辛':['青龙逃走','奴仆拐带'],'壬':['日奇入地','尊卑悖乱'],'癸':['日奇入地网','宜隐匿']},
+      '丙':{'戊':['飞鸟跌穴','谋为洞彻'],'乙':['日月并行','公私皆吉'],'丙':['月奇悖师','文书逼迫'],'丁':['星奇朱雀','文书吉利'],'己':['火悖入刑','男人以冤相害'],'庚':['荧入太白','门户破财'],'辛':['月奇相合','谋事成就'],'壬':['火入天网','为客不利'],'癸':['月奇地网','阴人害事']},
+      '丁':{'戊':['青龙转光','官人升迁'],'乙':['玉女生奇','人遁吉格'],'丙':['星随月转','贵人高升'],'丁':['星奇伏吟','喜事遂心'],'己':['火入勾陈','奸私仇冤'],'庚':['星奇受阻','文书阻隔'],'辛':['朱雀入狱','罪人释囚'],'壬':['奇仪相合','贵人恩诏'],'癸':['朱雀投江','文书口舌']},
+      '己':{'戊':['犬遇青龙','门吉谋望遂喜'],'乙':['地户逢星','墓神不明'],'丙':['火悖地户','男人以冤相害'],'丁':['朱雀入墓','词讼先曲后直'],'己':['地户逢鬼','病者必死'],'庚':['刑格返名','先动不利'],'辛':['游魂入墓','易遭鬼魅'],'壬':['地网高张','狡童佚女'],'癸':['地刑玄武','男女疾病']},
+      '庚':{'戊':['天乙伏宫','百事皆凶'],'乙':['太白逢星','退吉进凶'],'丙':['太白入荧','贼必来'],'丁':['亭亭之格','因私起官司'],'己':['刑格','官司重刑'],'庚':['太白同宫','官灾横祸'],'辛':['白虎干格','车折马死'],'壬':['小格','远走迷失'],'癸':['大格','行人不至']},
+      '辛':{'戊':['困龙被伤','官司破财'],'乙':['白虎猖狂','人亡家破'],'丙':['干合悖师','荧惑出现'],'丁':['狱神得奇','经商倍利'],'己':['入狱自刑','奴仆背主'],'庚':['白虎出力','刀刃相接'],'辛':['伏吟天庭','公废私就'],'壬':['凶蛇入狱','两男争女'],'癸':['误入天网','日月失明']},
+      '壬':{'戊':['小蛇化龙','男人发达'],'乙':['小蛇得势','女子温柔'],'丙':['水蛇入火','官灾刑禁'],'丁':['干合蛇刑','文书牵连'],'己':['反吟蛇刑','讼狱理屈'],'庚':['太白擒蛇','刑狱公案'],'辛':['螣蛇相缠','谋为不遂'],'壬':['伏吟水网','讼狱自找'],'癸':['幼女奸淫','家有丑声']},
+      '癸':{'戊':['天乙会合','财喜婚姻'],'乙':['华盖逢星','贵人禄位'],'丙':['华盖悖师','贵贱不利'],'丁':['螣蛇夭矫','百事不利'],'己':['华盖地户','音信皆阻'],'庚':['天乙大格','行人不至'],'辛':['网盖天牢','占病皆死'],'壬':['复见螣蛇','嫁娶重婚'],'癸':['天网四张','行人失伴']}
+    };
+    
+    // 九星五行
+    const JIUXING_WUXING = {1:'水',2:'土',3:'木',4:'木',5:'土',6:'金',7:'金',8:'土',9:'火'};
+    
+    // 月令五行
+    function getYuelingWuxing(month) {
+      if (month >= 2 && month <= 4) return '木';
+      if (month >= 5 && month <= 7) return '火';
+      if (month >= 8 && month <= 10) return '金';
+      if (month === 11 || month === 0) return '水';
+      return '土';
+    }
+    
+    // 九星旺衰
+    function getJiuxingWangshuai(starName, month) {
+      const starIdx = JIUXING.indexOf(starName) + 1;
+      const starWx = JIUXING_WUXING[starIdx];
+      const yueWx = getYuelingWuxing(month);
+      
+      const wangOrder = ['旺','相','休','囚','死'];
+      const wxOrder = {木:['木','火','金','土','水'],火:['火','土','水','木','金'],土:['土','金','木','水','火'],金:['金','水','木','火','土'],水:['水','木','火','土','金']};
+      
+      const order = wxOrder[starWx];
+      const idx = order.indexOf(yueWx);
+      return wangOrder[idx];
+    }
+    
+    let currentResult = null;
+    let selectedDirection = null;
+    
+    function getLiushigjazi() {
+      const r = [];
+      for (let t of TIANGAN) for (let d of DIZHI) r.push(t+d);
+      return r;
+    }
+    const LIUSHIGJIAZI = getLiushigjazi();
+    const mod = (n,m) => ((n%m)+m)%m;
+    
+    function lujiaToGong(t) {
+      return {'戊':1,'己':9,'庚':2,'辛':3,'壬':4,'癸':5,'丁':6,'丙':7,'乙':8}[t]||5;
+    }
+    
+    // 四柱
+    function calcYearGanzhi(year) { return LIUSHIGJIAZI[(year-4)%60]; }
+    function calcMonthGanzhi(yearGan, month) {
+      const m = {'甲':'丙','己':'丙','乙':'戊','庚':'戊','丙':'庚','辛':'庚','丁':'壬','壬':'壬','戊':'甲','癸':'甲'};
+      const s = m[yearGan]||'甲';
+      return TIANGAN[(TIANGAN.indexOf(s)+month-1)%10] + DIZHI[(month+1)%12];
+    }
+    function calcDayGanzhi(date) {
+      const base = new Date(1900,0,1);
+      const idx = TIANGAN.indexOf('戊')*12 + DIZHI.indexOf('子');
+      const days = Math.floor((date - base)/(86400000));
+      return LIUSHIGJIAZI[(idx+days)%60];
+    }
+    function calcHourGanzhi(dayGan, hour) {
+      let s;
+      if (dayGan==='甲'||dayGan==='己') s=0;
+      else if (dayGan==='乙'||dayGan==='庚') s=2;
+      else if (dayGan==='丙'||dayGan==='辛') s=4;
+      else if (dayGan==='丁'||dayGan==='壬') s=6;
+      else s=8;
+      return TIANGAN[(s+hour)%10] + DIZHI[hour%12];
+    }
+    function getJieqi(month, day) {
+      for (const [jq,[sm,sd,em,ed]] of Object.entries(JIEQI_RANGES)) {
+        if (sm===em) { if (sm===month && sd<=day && day<=ed) return jq; }
+        else { if ((month===sm && day>=sd)||(month===em && day<=ed)) return jq; }
+      }
+      return '冬至';
+    }
+    function isYangDun(jieqi) {
+      return !['夏至','小暑','大暑','立秋','处暑','白露','秋分','寒露','霜降','立冬','小雪','大雪'].includes(jieqi);
+    }
+    function calcJuju(jieqi, dayGanzhi) {
+      const yangDun = isYangDun(jieqi);
+      let juNum = yangDun ? YANG_DUN_JUSHU[jieqi] : YIN_DUN_JUSHU[jieqi];
+      const idx = LIUSHIGJIAZI.indexOf(dayGanzhi);
+      const fIdx = mod(Math.floor(idx/5),3);
+      if (yangDun) {
+        const m = {1:[1,7,4],2:[2,8,5],3:[3,9,6],4:[4,1,7],5:[5,2,8],6:[6,3,9],7:[7,4,1],8:[8,5,2],9:[9,6,3]};
+        juNum = (m[juNum]||[juNum])[fIdx];
+      }
+      return {juNum, yangDun};
+    }
+    function getXunsho(dayGanzhi) {
+      const idx = LIUSHIGJIAZI.indexOf(dayGanzhi);
+      return LIUSHIGJIAZI[Math.floor(idx/10)*10];
+    }
+    
+    // 地盘
+    function getDipan(juNum, yangDun) {
+      const d = {};
+      let s = juNum>5 ? juNum-8 : juNum;
+      for (let i=0; i<SANQI_LIUYI.length; i++) {
+        const g = yangDun ? mod(s-1+i,9)+1 : mod(s-1-i,9)+1;
+        if (g!==5) d[g]=SANQI_LIUYI[i];
+      }
+      d[5]='癸';
+      return d;
+    }
+    
+    // 天盘
+    function getTianPan(xunsho, dipan, hourGanzhi, yangDun) {
+      const t = {};
+      const hourGan = hourGanzhi[0];
+      const liuyi = XUNSHOU_LIUYI[xunsho.slice(0,2)]||'戊';
+      const zGong = lujiaToGong(liuyi);
+      let hGong = lujiaToGong(hourGan);
+      for (const [g,gan] of Object.entries(dipan)) { if (gan===hourGan) hGong=parseInt(g); }
+      let steps=0;
+      if (LUOSHU_RING.includes(zGong) && LUOSHU_RING.includes(hGong)) {
+        steps = mod(LUOSHU_RING.indexOf(hGong)-LUOSHU_RING.indexOf(zGong),8);
+      }
+      for (const [g,gan] of Object.entries(dipan)) {
+        const gi=parseInt(g);
+        if (gi===5) continue;
+        if (LUOSHU_RING.includes(gi)) {
+          t[LUOSHU_RING[mod(LUOSHU_RING.indexOf(gi)+steps,8)]]=gan;
+        } else { t[gi]=gan; }
+      }
+      t[5]=t[2]||'癸';
+      return t;
+    }
+    
+    // 九星
+    function getJiuXing(zGong, hourGanzhi) {
+      const j = {};
+      const hourGan = hourGanzhi[0];
+      const liuyi = XUNSHOU_LIUYI[hourGanzhi.slice(0,2)]||'戊';
+      const zhiG = lujiaToGong(liuyi);
+      const hGong = lujiaToGong(hourGan);
+      let steps=0;
+      if (LUOSHU_RING.includes(zhiG) && LUOSHU_RING.includes(hGong)) {
+        steps = mod(LUOSHU_RING.indexOf(hGong)-LUOSHU_RING.indexOf(zhiG),8);
+      }
+      const orig = {1:'天蓬',2:'天芮',3:'天冲',4:'天辅',5:'天禽',6:'天心',7:'天柱',8:'天任',9:'天英'};
+      for (let g=1; g<=9; g++) {
+        if (g===5) continue;
+        if (LUOSHU_RING.includes(g)) {
+          j[g]=orig[LUOSHU_RING[mod(LUOSHU_RING.indexOf(g)+steps,8)]];
+        } else { j[g]=orig[g]; }
+      }
+      j[5]='天禽';
+      return j;
+    }
+    
+    // 八门
+    function getBaMen(zGong, hourGanzhi, dayGanzhi, yangDun) {
+      const b = {};
+      const hourGan = hourGanzhi[0];
+      const dayGan = dayGanzhi[0];
+      const dayIdx = LIUSHIGJIAZI.indexOf(dayGanzhi);
+      const xunStart = dayIdx - mod(dayIdx%10,10);
+      const xunsho = LIUSHIGJIAZI[xunStart];
+      const liuyi = XUNSHOU_LIUYI[xunsho.slice(0,2)]||'戊';
+      const zG = lujiaToGong(liuyi);
+      const hDiff = Math.abs(mod(TIANGAN.indexOf(hourGan)-SANQI_LIUYI.indexOf(liuyi),10));
+      const origMen = {1:'休',2:'死',3:'伤',4:'杜',5:'生',6:'开',7:'惊',8:'生',9:'景'};
+      let mGong = yangDun ? mod(zG-1+hDiff,9)+1 : mod(zG-1-hDiff,9)+1;
+      if (mGong===5) mGong=2;
+      let tG=0;
+      for (const [g,m] of Object.entries(origMen)) { if (m===origMen[mGong]&&parseInt(g)!==5) { tG=parseInt(g); break; } }
+      const shift = tG>0 ? mGong-tG : 0;
+      for (let g=1; g<=9; g++) {
+        if (g===5) { b[g]='生'; continue; }
+        let ng = mod(g-1+shift,9)+1;
+        if (ng===5) ng=2;
+        b[ng]=origMen[g];
+      }
+      return b;
+    }
+    
+    // 八神
+    function getBaShen(zGong, yangDun) {
+      const b = {[zGong]:'值符'};
+      const rIdx = LUOSHU_RING.indexOf(zGong);
+      for (let i=1; i<8; i++) {
+        b[LUOSHU_RING[mod(rIdx+(yangDun?i:-i),8)]]=BASHEN[i];
+      }
+      b[5]=b[2]||'九天';
+      return b;
+    }
+    
+    // 格局
+    function recognizeGexin(tianpan, dipan, jiuxing, bamen, bashen) {
+      const g = {ji:[], xiong:[]};
+      for (let gong=1; gong<=9; gong++) {
+        const tg=tianpan[gong]||'', dg=dipan[gong]||'';
+        if (tg && dg && SHIGAN_KEYING[tg] && SHIGAN_KEYING[tg][dg]) {
+          const [name] = SHIGAN_KEYING[tg][dg];
+          if (/遁|诈|得使|吉|利|成|合|守/.test(name) && !/凶|破|逃/.test(name)) g.ji.push(`${tg}+${dg}：${name}`);
+          else if (/凶|破|逃|狂|投江|夭矫|入墓|伏吟|反吟|格|刑|击|墓/.test(name)) g.xiong.push(`${tg}+${dg}：${name}`);
+        }
+      }
+      for (let gong=1; gong<=9; gong++) {
+        const tg=tianpan[gong]||'', men=bamen[gong]||'', shen=bashen[gong]||'';
+        if (tg==='丙'&&men==='生'&&gong===9) g.ji.push('天遁：丙+生门');
+        if (tg==='乙'&&men==='开'&&shen==='九天') g.ji.push('龙遁：乙+开门');
+        if (tg==='丁'&&men==='休'&&shen==='太阴') g.ji.push('人遁：丁+休门');
+        if (tg==='乙'&&men==='开'&&shen==='九地') g.ji.push('地遁：乙+开门');
+        if (['乙','丙','丁'].includes(tg)&&['生','开','休'].includes(men)) g.ji.push(`三奇得使：${tg}+${men}`);
+      }
+      for (let gong=1; gong<=9; gong++) {
+        const tg=tianpan[gong]||'';
+        if (tg==='乙'&&gong===6) g.xiong.push('乙奇入墓');
+        if (tg==='丙'&&gong===6) g.xiong.push('丙奇入墓');
+        if (tg==='丁'&&gong===8) g.xiong.push('丁奇入墓');
+        if (tg==='戊'&&gong===3) g.xiong.push('甲子戊击刑');
+        if (tg==='己'&&gong===2) g.xiong.push('甲戌己击刑');
+        if (tg==='庚'&&gong===8) g.xiong.push('甲申庚击刑');
+        if (tg==='辛'&&gong===9) g.xiong.push('甲午辛击刑');
+        if (tg==='壬'&&gong===4) g.xiong.push('甲辰壬击刑');
+        if (tg==='癸'&&gong===4) g.xiong.push('甲寅癸击刑');
+      }
+      g.ji=[...new Set(g.ji)]; g.xiong=[...new Set(g.xiong)];
+      return g;
+    }
+    
+    // 主排盘
+    function qimenPan(date, hour) {
+      const year=date.getFullYear(), month=date.getMonth()+1, day=date.getDate();
+      const yearGz=calcYearGanzhi(year);
+      const monthGz=calcMonthGanzhi(yearGz[0], month);
+      const dayGz=calcDayGanzhi(date);
+      const hourGz=calcHourGanzhi(dayGz[0], hour);
+      const jieqi=getJieqi(month, day);
+      const yangDun=isYangDun(jieqi);
+      const {juNum}=calcJuju(jieqi, dayGz);
+      const xunsho=getXunsho(dayGz);
+      const dipan=getDipan(juNum, yangDun);
+      const liuyi=XUNSHOU_LIUYI[xunsho.slice(0,2)]||'戊';
+      const zhiG=lujiaToGong(liuyi);
+      const tianpan=getTianPan(xunsho, dipan, hourGz, yangDun);
+      const jiuxing=getJiuXing(zhiG, hourGz);
+      const bamen=getBaMen(zhiG, hourGz, dayGz, yangDun);
+      const bashen=getBaShen(zhiG, yangDun);
+      const dayZhi=dayGz[1];
+      const kongwang=KONGWANG[xunsho.slice(0,2)+'旬']||['辰','巳'];
+      const yima=YIMA[dayZhi]||'申';
+      const gexin=recognizeGexin(tianpan, dipan, jiuxing, bamen, bashen);
+      
+      return {date, hour, yearGz, monthGz, dayGz, hourGz, jieqi, yangDun, juNum, xunsho, zhiG, kongwang, yima, dipan, tianpan, jiuxing, bamen, bashen, gexin, month};
+    }
+    
+    // 找用神宫
+    function findYongshenGong(result, question) {
+      if (!question || !YONGSHEN_MAP[question]) return null;
+      const ys = YONGSHEN_MAP[question];
+      const gongs = [];
+      
+      // 找日干宫
+      const dayGan = result.dayGz[0];
+      let dayGong = null;
+      for (const [g,gan] of Object.entries(result.tianpan)) { if (gan===dayGan) dayGong=parseInt(g); }
+      if (!dayGong) dayGong=lujiaToGong(dayGan);
+      
+      // 找用神符号宫
+      const shenGongs = [];
+      for (const shen of ys.shen) {
+        // 八门
+        for (const [g,m] of Object.entries(result.bamen)) { if (m.includes(shen)||shen.includes(m)) shenGongs.push(parseInt(g)); }
+        // 八神
+        for (const [g,s] of Object.entries(result.bashen)) { if (s===shen) shenGongs.push(parseInt(g)); }
+        // 天干
+        for (const [g,t] of Object.entries(result.tianpan)) { if (t===shen) shenGongs.push(parseInt(g)); }
+        // 九星
+        for (const [g,s] of Object.entries(result.jiuxing)) { if (s===shen||s.includes(shen)) shenGongs.push(parseInt(g)); }
+      }
+      
+      return {ys, dayGong, shenGongs:[...new Set(shenGongs)]};
+    }
+    
+    // 年命分析
+    function calcNianming(birthYear) {
+      if (!birthYear) return null;
+      const yearGz = calcYearGanzhi(birthYear);
+      const nianGan = yearGz[0];
+      const nianZhi = yearGz[1];
+      const nianGong = NIANMING_ZHI_GONG[nianZhi]||5;
+      return {yearGz, nianGan, nianZhi, nianGong};
+    }
+    
+    // 分析结果格式化
+    function formatGongAnalysis(result, gong, label, colorClass) {
+      const shen=result.bashen[gong]||'—';
+      const star=result.jiuxing[gong]||'—';
+      const tgan=result.tianpan[gong]||'—';
+      const dgan=result.dipan[gong]||'—';
+      const men=result.bamen[gong]||'—';
+      const [dir,bagua]=DIRECTION_MAP[gong];
+      
+      let gexin='（无特定格局）';
+      if (SHIGAN_KEYING[tgan]&&SHIGAN_KEYING[tgan][dgan]) {
+        const [n,d]=SHIGAN_KEYING[tgan][dgan];
+        gexin=`${n}，${d}`;
+      }
+      
+      const menClass=['开','休','生'].includes(men)?'吉':['死','惊','伤'].includes(men)?'凶':'平';
+      const menColor=menClass==='吉'?'#2ecc71':menClass==='凶'?'#e74c3c':'#f1c40f';
+      const starWangshuai=getJiuxingWangshuai(star, result.month);
+      const starColor=starWangshuai==='旺'||starWangshuai==='相'?'#2ecc71':'#e74c3c';
+      
+      return `<h4 class="${colorClass}">◆ ${label} — ${bagua}${gong}宫 · ${dir}</h4>
+        <div class="info">
+          ${tgan}+${dgan} · ${star} · ${men} · ${shen}<br>
+          格局：${gexin}<br>
+          ${men}门为<span style="color:${menColor}">${menClass}门</span>，
+          ${star}为<span style="color:${starColor}">${starWangshuai}</span>（${getJiuxingWangshuai(star,result.month)}相于${result.month}月）
+        </div>`;
+    }
+    
+    // UI函数
+    function init() {
+      // 初始化八卦选择器位置（根据洛书）
+      const btnMap = {1:{top:'50%',left:'50%'},2:{top:'85%',left:'50%'},3:{top:'50%',left:'15%'},4:{top:'15%',left:'15%'},5:{top:'15%',left:'50%'},6:{top:'15%',left:'85%'},7:{top:'50%',left:'85%'},8:{top:'85%',left:'85%'},9:{top:'85%',left:'15%'}};
+      document.querySelectorAll('.bagua-btn').forEach(btn => {
+        const g=btn.dataset.gong;
+        if (btnMap[g]) { btn.style.top=btnMap[g].top; btn.style.left=btnMap[g].left; }
+      });
+      
+      // 加载API Key
+      const savedKey = localStorage.getItem('deepseek_api_key');
+      if (savedKey) document.getElementById('apiKeyInput').value = savedKey;
+    }
+    
+    function selectDirection(gong) {
+      selectedDirection = gong;
+      document.querySelectorAll('.bagua-btn').forEach(btn => {
+        btn.classList.toggle('selected', parseInt(btn.dataset.gong)===gong);
+      });
+      highlightGongs(gong);
+      updateFaceAnalysis(gong);
+    }
+    
+    function highlightGongs(xiangGong) {
+      const zuoGong=OPPOSITE_GONG[xiangGong];
+      const question=document.getElementById('inputQuestion').value;
+      const birthYear=parseInt(document.getElementById('inputBirth').value);
+      
+      document.querySelectorAll('.gong').forEach(g => {
+        const gNum=parseInt(g.dataset.gong);
+        g.classList.remove('xiang-gong','zuo-gong','yong-shen','nian-ming');
+        if (gNum===xiangGong) g.classList.add('xiang-gong');
+        if (gNum===zuoGong) g.classList.add('zuo-gong');
+      });
+      
+      // 高亮用神宫
+      if (currentResult && question) {
+        const ysInfo = findYongshenGong(currentResult, question);
+        if (ysInfo) {
+          ysInfo.shenGongs.forEach(sg => {
+            const el=document.querySelector(`.gong[data-gong="${sg}"]`);
+            if (el) el.classList.add('yong-shen');
+          });
+        }
+      }
+      
+      // 高亮年命宫
+      if (currentResult && birthYear) {
+        const nm = calcNianming(birthYear);
+        if (nm) {
+          const el=document.querySelector(`.gong[data-gong="${nm.nianGong}"]`);
+          if (el) el.classList.add('nian-ming');
+        }
+      }
+    }
+    
+    function updateFaceAnalysis(xiangGong) {
+      if (!currentResult) return;
+      const zuoGong=OPPOSITE_GONG[xiangGong];
+      const [xiangDir,xiangBagua]=DIRECTION_MAP[xiangGong];
+      const [zuoDir,zuoBagua]=DIRECTION_MAP[zuoGong];
+      
+      document.getElementById('xiangLabel').textContent=`面朝：${xiangDir}（${xiangBagua}${xiangGong}宫）→ 向宫`;
+      document.getElementById('zuoLabel').textContent=`坐方：${zuoDir}（${zuoBagua}${zuoGong}宫）→ 坐宫`;
+      
+      let html = '';
+      
+      // 向宫分析
+      html += formatGongAnalysis(currentResult, xiangGong, '向宫（事态方）', 'xiang');
+      html += '<br>';
+      
+      // 坐宫分析
+      html += formatGongAnalysis(currentResult, zuoGong, '坐宫（己方）', 'zuo');
+      html += '<br>';
+      
+      // 用神分析
+      const question=document.getElementById('inputQuestion').value;
+      if (question && YONGSHEN_MAP[question]) {
+        const ysInfo=findYongshenGong(currentResult, question);
+        if (ysInfo && ysInfo.shenGongs.length>0) {
+          html += `<h4 class="ys">◆ ${ysInfo.ys.name}分析 — 用神</h4><div class="info">`;
+          html += `用神：${ysInfo.ys.shen.join('、')}（${ysInfo.ys.desc}）<br>`;
+          html += `用神宫：${ysInfo.shenGongs.map(g=>`${DIRECTION_MAP[g][1]}${g}宫`).join('、')}<br>`;
+          html += `日干${currentResult.dayGz[0]}落${DIRECTION_MAP[ysInfo.dayGong][1]}${ysInfo.dayGong}宫<br>`;
+          
+          // 用神与日干生克
+          const ysGong=ysInfo.shenGongs[0];
+          const ysWx=GONG_WUXING[ysGong];
+          const dayWx=GONG_WUXING[ysInfo.dayGong];
+          if (WUXING_KE[ysWx]===dayWx) html += `关系：<span style="color:#e74c3c">用神克日干 — 事态压制自身</span><br>`;
+          else if (WUXING_KE[dayWx]===ysWx) html += `关系：<span style="color:#2ecc71">日干克用神 — 自身掌控事态</span><br>`;
+          else if (ysWx===dayWx) html += `关系：<span style="color:#f1c40f">比和 — 势均力敌</span><br>`;
+          else html += `关系：无特殊生克<br>`;
+          
+          html += '</div><br>';
+        }
+      }
+      
+      // 年命分析
+      const birthYear=parseInt(document.getElementById('inputBirth').value);
+      if (birthYear) {
+        const nm=calcNianming(birthYear);
+        if (nm) {
+          html += formatGongAnalysis(currentResult, nm.nianGong, `年命（${birthYear}年${nm.yearGz}）`, 'nm');
+          html += '<br>';
+        }
+      }
+      
+      document.getElementById('analysisResults').innerHTML=html;
+      
+      // 生克结果
+      const xiangWx=GONG_WUXING[xiangGong];
+      const zuoWx=GONG_WUXING[zuoGong];
+      let skResult='', skClass='shengke-ping', skDesc='';
+      if (WUXING_KE[xiangWx]===zuoWx) { skResult='向克坐'; skDesc='事态压制己方'; skClass='shengke-xiong'; }
+      else if (WUXING_KE[zuoWx]===xiangWx) { skResult='坐克向'; skDesc='己方压制事态'; skClass='shengke-ji'; }
+      else if (xiangWx===zuoWx) { skResult='比和'; skDesc='势均力敌'; skClass='shengke-ping'; }
+      else { skResult='无特殊生克'; skDesc='关系平淡'; skClass='shengke-ping'; }
+      
+      const skEl=document.getElementById('shengkeResult');
+      skEl.className=`shengke-result ${skClass}`;
+      skEl.textContent=`向宫(${xiangBagua}${xiangWx}) vs 坐宫(${zuoBagua}${zuoWx}) → ${skResult}：${skDesc}`;
+      
+      // 综合建议
+      let score=0;
+      const xiangMen=currentResult.bamen[xiangGong]||'';
+      const xiangStar=currentResult.jiuxing[xiangGong]||'';
+      if (['开','休','生'].includes(xiangMen)) score+=2;
+      else if (['死','惊','伤'].includes(xiangMen)) score-=2;
+      if (['天辅','天禽','天心','天任'].includes(xiangStar)) score+=1;
+      if (skResult==='坐克向') score+=3;
+      else if (skResult==='向克坐') score-=3;
+      else if (skResult==='比和') score+=1;
+      
+      let sug='';
+      if (score>=4) sug=`★ 面朝${xiangDir}方向，格局上佳，适宜用事`;
+      else if (score>=1) sug=`○ 面朝${xiangDir}方向，格局尚可，可谨慎用事`;
+      else if (score>=-1) sug=`△ 面朝${xiangDir}方向，格局平平，宜观望`;
+      else sug=`✗ 面朝${xiangDir}方向，格局不利，不宜用事`;
+      
+      document.getElementById('suggestion').textContent=sug;
+      document.getElementById('faceAnalysis').classList.remove('hidden');
+    }
+    
+    function renderPalaceGrid(result) {
+      const grid=document.getElementById('palaceGrid');
+      const order=[4,9,2,3,5,7,8,1,6];
+      grid.innerHTML='';
+      
+      for (const gong of order) {
+        const shen=result.bashen[gong]||'—';
+        const star=result.jiuxing[gong]||'—';
+        const tgan=result.tianpan[gong]||'—';
+        const dgan=result.dipan[gong]||'—';
+        const men=result.bamen[gong]||'—';
+        const [dir,bagua]=DIRECTION_MAP[gong];
+        
+        let menClass='men-ping';
+        if (['开','休','生'].includes(men)) menClass='men-ji';
+        else if (['死','惊','伤'].includes(men)) menClass='men-xiong';
+        
+        const div=document.createElement('div');
+        div.className='gong';
+        div.dataset.gong=gong;
+        div.innerHTML=`
+          <div class="gong-label">${bagua}${gong}宫 · ${dir}</div>
+          <div class="gong-shen">${shen}</div>
+          <div class="gong-star">${star}</div>
+          <div class="gong-gan"><span class="tian-gan">${tgan}</span><span class="di-gan">/${dgan}</span></div>
+          <div class="gong-men ${menClass}">${men}</div>`;
+        grid.appendChild(div);
+      }
+    }
+    
+    function renderResult(result) {
+      currentResult=result;
+      
+      const dunType=result.yangDun?'阳遁':'阴遁';
+      document.getElementById('dunType').textContent=`${dunType} ${result.juNum}局`;
+      const h=result.hour===0?24:result.hour;
+      document.getElementById('timeInfo').textContent=`${result.date.getFullYear()}年${result.date.getMonth()+1}月${result.date.getDate()}日 ${h-1}:00-${h+1}:00`;
+      document.getElementById('ganzhiInfo').textContent=`${result.yearGz} ${result.monthGz} ${result.dayGz} ${result.hourGz} · ${result.jieqi} · 旬首${result.xunsho}`;
+      
+      renderPalaceGrid(result);
+      
+      document.getElementById('jiGexin').innerHTML=result.gexin.ji.length>0?result.gexin.ji.map(g=>`<div class="gexin-item">${g}</div>`).join(''):'（无明显吉格）';
+      document.getElementById('xiongGexin').innerHTML=result.gexin.xiong.length>0?result.gexin.xiong.map(g=>`<div class="gexin-item">${g}</div>`).join(''):'（无明显凶格）';
+      
+      // 断语
+      let html='';
+      if (result.gexin.ji.length>result.gexin.xiong.length) html+='<div class="duanyu-item">◆ 综合评断：吉多凶少，整体格局尚可</div>';
+      else if (result.gexin.xiong.length>result.gexin.ji.length) html+='<div class="duanyu-item">◆ 综合评断：凶多吉少，整体格局需谨慎</div>';
+      else html+='<div class="duanyu-item">◆ 综合评断：吉凶参半，宜审时度势</div>';
+      if (result.gexin.ji.length>0) html+=`<div class="duanyu-item">◆ 吉利：${result.gexin.ji.slice(0,3).join('；')}</div>`;
+      if (result.gexin.xiong.length>0) html+=`<div class="duanyu-item">◆ 需防：${result.gexin.xiong.slice(0,3).join('；')}</div>`;
+      html+=`<div class="duanyu-item">◆ 值符落宫：${result.jiuxing[result.zhiG]}（${result.zhiG}宫）</div>`;
+      html+=`<div class="duanyu-item">◆ ${result.yangDun?'阳遁：宜积极进取':'阴遁：宜静待时机'}</div>`;
+      html+=`<div class="duanyu-item">◆ 空亡：${result.kongwang.join(' ')} · 驿马：${result.yima}</div>`;
+      document.getElementById('duanyuList').innerHTML=html;
+      
+      // 重置
+      document.querySelectorAll('.direction-btn').forEach(btn=>btn.classList.remove('selected'));
+      document.querySelectorAll('.gong').forEach(g=>g.classList.remove('xiang-gong','zuo-gong','yong-shen','nian-ming'));
+      document.getElementById('faceAnalysis').classList.add('hidden');
+      selectedDirection=null;
+      document.getElementById('aiResponse').classList.add('hidden');
+    }
+    
+    function doPan() {
+      const dateInput=document.getElementById('inputDate').value;
+      const hour=parseInt(document.getElementById('inputHour').value);
+      if (!dateInput) { alert('请选择日期'); return; }
+      const date=new Date(dateInput);
+      date.setHours(12,0,0,0);
+      const result=qimenPan(date, hour);
+      renderResult(result);
+      
+      // 自动分析用神
+      const question=document.getElementById('inputQuestion').value;
+      if (question) {
+        const ysInfo=findYongshenGong(result, question);
+        if (ysInfo && ysInfo.shenGongs.length>0) {
+          highlightGongs(1); // 默认北向
+          selectDirection(1);
+        }
+      }
+    }
+    
+    function useCurrentTime() {
+      const now=new Date();
+      document.getElementById('inputDate').value=now.toISOString().split('T')[0];
+      const h=now.getHours();
+      let hi=0;
+      if (0<=h&&h<1) hi=0; else if (1<=h&&h<3) hi=1; else if (3<=h&&h<5) hi=2; else if (5<=h&&h<7) hi=3;
+      else if (7<=h&&h<9) hi=4; else if (9<=h&&h<11) hi=5; else if (11<=h&&h<13) hi=6; else if (13<=h&&h<15) hi=7;
+      else if (15<=h&&h<17) hi=8; else if (17<=h&&h<19) hi=9; else if (19<=h&&h<21) hi=10; else if (21<=h&&h<23) hi=11;
+      document.getElementById('inputHour').value=hi;
+      doPan();
+    }
+    
+    // API相关
+    function showApiModal() { document.getElementById('apiModal').classList.add('show'); }
+    function hideApiModal() { document.getElementById('apiModal').classList.remove('show'); }
+    function saveApiKey() {
+      const key=document.getElementById('apiKeyInput').value.trim();
+      if (key) { localStorage.setItem('deepseek_api_key', key); hideApiModal(); alert('API Key 已保存'); }
+      else { alert('请输入有效的 API Key'); }
+    }
+    
+    async function callDeepSeek() {
+      const apiKey=localStorage.getItem('deepseek_api_key');
+      if (!apiKey) { alert('请先设置 DeepSeek API Key'); showApiModal(); return; }
+      
+      const question=document.getElementById('aiQuestion').value.trim();
+      if (!question) { alert('请输入您的问题'); return; }
+      
+      const respEl=document.getElementById('aiResponse');
+      respEl.classList.remove('hidden');
+      respEl.innerHTML='<div class="ai-loading">正在解读</div>';
+      
+      // 构造prompt
+      let prompt=`以下是奇门遁甲排盘结果：
+
+【基本信息】
+时间：${currentResult.date.getFullYear()}年${currentResult.date.getMonth()+1}月${currentResult.date.getDate()}日 ${currentResult.hour}时
+四柱：${currentResult.yearGz} ${currentResult.monthGz} ${currentResult.dayGz} ${currentResult.hourGz}
+节气：${currentResult.jieqi}，${currentResult.yangDun?'阳遁':'阴遁'} ${currentResult.juNum}局
+旬首：${currentResult.xunsho}，空亡：${currentResult.kongwang.join(' ')}，驿马：${currentResult.yima}
+
+【九宫排盘】`;
+      
+      const gongNames={1:'坎北',2:'坤西南',3:'震东',4:'巽东南',5:'中',6:'乾西北',7:'兑西',8:'艮东北',9:'离南'};
+      for (let g=1; g<=9; g++) {
+        prompt+=`\n${gongNames[g]}宫：${currentResult.bashen[g]} · ${currentResult.jiuxing[g]} · ${currentResult.tianpan[g]}/${currentResult.dipan[g]} · ${currentResult.bamen[g]}`;
+      }
+      
+      prompt+=`\n\n【格局分析】`;
+      if (currentResult.gexin.ji.length>0) prompt+=`\n吉格：${currentResult.gexin.ji.join('；')}`;
+      if (currentResult.gexin.xiong.length>0) prompt+=`\n凶格：${currentResult.gexin.xiong.join('；')}`;
+      
+      const qType=document.getElementById('inputQuestion').value;
+      if (qType && YONGSHEN_MAP[qType]) {
+        const ysInfo=findYongshenGong(currentResult, qType);
+        if (ysInfo) {
+          prompt+=`\n\n【用神分析（${ysInfo.ys.name}）】`;
+          prompt+=`\n用神：${ysInfo.ys.shen.join('、')}（${ysInfo.ys.desc}）`;
+          prompt+=`\n日干${currentResult.dayGz[0]}落${gongNames[ysInfo.dayGong]}`;
+        }
+      }
+      
+      const birthYear=document.getElementById('inputBirth').value;
+      if (birthYear) {
+        const nm=calcNianming(parseInt(birthYear));
+        if (nm) {
+          prompt+=`\n\n【年命分析】`;
+          prompt+=`\n出生年份：${birthYear}年（${nm.yearGz}）`;
+          prompt+=`\n年命落${gongNames[nm.nianGong]}`;
+        }
+      }
+      
+      prompt+=`\n\n【我的问题】\n${question}`;
+      prompt+=`\n\n请根据以上排盘数据进行深度分析，给出详细的断卦结论和建议。结合道家哲学，语气玄而不虚，断而有据。`;
+      
+      try {
+        const response=await fetch('https://api.deepseek.com/chat/completions', {
+          method:'POST',
+          headers:{'Content-Type':'application/json','Authorization':`Bearer ${apiKey}`},
+          body:JSON.stringify({
+            model:'deepseek-chat',
+            messages:[
+              {role:'system',content:'你是太上玄天，一位精通奇门遁甲的AI道长。你根据排盘数据进行深度断卦分析，结合道家哲学给出建议。语气玄而不虚，断而有据。'},
+              {role:'user',content:prompt}
+            ],
+            temperature:0.8,
+            max_tokens:2000
+          })
+        });
+        
+        if (!response.ok) throw new Error(`API错误: ${response.status}`);
+        const data=await response.json();
+        const content=data.choices[0].message.content;
+        
+        respEl.innerHTML=`<div class="message"><div class="role">👤 您的问题</div><div class="content">${question}</div></div>
+          <div class="message"><div class="role">🔮 太上玄天解读</div><div class="content">${content.replace(/\n/g,'<br>')}</div></div>`;
+      } catch (err) {
+        respEl.innerHTML=`<div class="message"><div class="role" style="color:#e74c3c">错误</div><div class="content">${err.message}</div></div>`;
+      }
+    }
+    
+    window.onload=function(){ init(); useCurrentTime(); };
+  </script>
+</body>
+</html>
